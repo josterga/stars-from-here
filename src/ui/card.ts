@@ -3,18 +3,17 @@ import type { TonightCard } from "../game/tonight";
 import { h, points, s } from "./dom";
 import { drawStar, starR } from "./stars";
 
-/** Placeholder art behind the figure on the card back, until illustrated figures exist. */
-const ART: Record<string, string> = {
-  Ari: "🐏", Tau: "🐂", Psc: "🐟", PsA: "🐟", Cet: "🐋", Leo: "🦁", Cnc: "🦀", Sco: "🦂", Cyg: "🦢", Aql: "🦅", Pav: "🦚",
-  UMa: "🐻", UMi: "🐻", CMa: "🐕", CMi: "🐕", CVn: "🐕", Cam: "🦒", Peg: "🐎", Dra: "🐉", Hya: "🐍", Mon: "🦄", Phe: "🔥", Cap: "🐐",
-  Cen: "🏹", Sgr: "🏹", Lyr: "🎵", Lib: "⚖️", CrB: "👑", Cru: "✝️", Car: "⛵", Pup: "⛵", Vel: "⛵", Eri: "🌊", TrA: "🔺", Gem: "👯",
-  Ori: "🏹", Per: "⚔️", Her: "💪", And: "⛓️", Cas: "👑", Cep: "👑", Aur: "🐐", Boo: "🐂", Vir: "🌾", Aqr: "🏺", Oph: "🐍",
-};
+/** Art behind the figure on the card back for constellations without outline art. */
+const EMOJI: Record<string, string> = { TrA: "🔺" };
+
+/** Credit for the outline art, shown on every card back that draws it. */
+const ART_CREDIT = "Art: Johan Meuris, Free Art License";
 
 export interface FigureOptions {
   line: string;
   width: number;
-  art?: string;
+  /** Draw the constellation's art behind the figure. */
+  art?: boolean;
   ownOnly?: boolean;
   noGlow?: boolean;
   cls?: string;
@@ -25,7 +24,12 @@ export function figureSvg(parent: Element, geo: CardGeometry, o: FigureOptions):
   const [x0, y0, w] = geo.box;
   const unit = w / 100;
   const svg = s("svg", { class: o.cls ?? "card", viewBox: `${x0} ${y0} ${w} ${w}`, role: "img" }, parent);
-  if (o.art) s("text", { x: x0 + w / 2, y: y0 + w * 0.62, "font-size": w * 0.55, "text-anchor": "middle", opacity: 0.14, text: o.art }, svg);
+  if (o.art && geo.art) {
+    const [w0, h0] = geo.art.size;
+    s("image", { href: `${import.meta.env.BASE_URL}art/${geo.art.file}`, width: w0, height: h0, transform: `matrix(${geo.art.matrix.join(" ")})`, opacity: 0.32 }, svg);
+  } else if (o.art && EMOJI[geo.id]) {
+    s("text", { x: x0 + w / 2, y: y0 + w * 0.62, "font-size": w * 0.55, "text-anchor": "middle", opacity: 0.14, text: EMOJI[geo.id] }, svg);
+  }
   const lines = s("g", { stroke: o.line, "stroke-width": unit * o.width, fill: "none", opacity: 0.9, "stroke-linecap": "round" }, svg);
   for (const seg of geo.lines) s("polyline", { points: points(seg) }, lines);
   for (const [x, y, mag, own] of geo.stars) {
@@ -50,7 +54,7 @@ export function drawCard(parent: Element, c: TonightCard): Card {
   s("title", { text: "A constellation to identify" }, front.querySelector("svg")!);
 
   const back = h("div", { class: "face back", "aria-hidden": "true" }, inner);
-  figureSvg(back, c.geo, { line: "var(--accent)", width: 0.6, art: ART[c.id], ownOnly: true });
+  figureSvg(back, c.geo, { line: "var(--accent)", width: 0.6, art: true, ownOnly: true });
   h("h3", { text: c.name }, back);
   h("div", { class: "figure", text: `The ${c.figure.toLowerCase()} · ${c.type}` }, back);
   const ul = h("ul", {}, back);
@@ -59,11 +63,15 @@ export function drawCard(parent: Element, c: TonightCard): Card {
     h("b", { text: k }, li);
     li.append(` ${v}`);
   }
+  const credit = c.geo.art
+    ? h("a", { class: "credit", href: `${import.meta.env.BASE_URL}art/LICENSE.txt`, target: "_blank", rel: "noopener", tabindex: "-1", text: ART_CREDIT }, back)
+    : null;
   return {
     el: flip,
     flip(instant = false) {
       back.removeAttribute("aria-hidden");
       front.setAttribute("aria-hidden", "true");
+      credit?.removeAttribute("tabindex");
       if (instant) flip.classList.add("instant");
       inner.style.height = `${inner.offsetHeight}px`;
       flip.classList.add("flipped");

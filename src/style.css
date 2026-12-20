@@ -145,6 +145,8 @@ svg.sky { width: 100%; aspect-ratio: 1; display: block; margin: 6px 0 10px; bord
 .back ul { margin: 6px 0 0; padding-left: 0; list-style: none; font-size: 13px; }
 .back li { margin-top: 4px; }
 .back li b { color: var(--accent); font-weight: 600; margin-right: 4px; }
+.back .credit { display: block; margin-top: 8px; color: var(--dim); font-size: 11px; text-decoration: none; }
+.back .credit:hover { text-decoration: underline; }
 
 /* Stars glow, and the brighter ones glimmer. */
 .tw { animation: tw var(--d, 3s) ease-in-out var(--o, 0s) infinite alternate; }

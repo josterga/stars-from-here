@@ -5,6 +5,7 @@
  */
 import { Body, Equator, Illumination, MakeTime, Observer, SiderealTime, type AstroTime } from "astronomy-engine";
 import { constellation, skyData, star, type Point, type Star } from "../data";
+import { affine3, type Matrix } from "./affine";
 import { centerOf, deg, pyMod, rad, sepDeg } from "./sphere";
 
 /** Horizon radius of the dome, r = 2·tan(zenith angle / 2) at the horizon, in degree units. */
@@ -112,6 +113,8 @@ export interface CardGeometry {
   where: string;
   /** The constellation's brightest star and where it is. */
   brightest: { hip: number; alt: number; az: number; where: string };
+  /** Card-back art, mapped from image pixels to card projection units by its three anchor stars. */
+  art?: { file: string; size: [number, number]; matrix: Matrix };
 }
 
 export interface NightGeometry {
@@ -177,6 +180,10 @@ export function nightGeometry(lat: number, lon: number, date: string, guideId: s
     }
     const b = star(pc.brightest)!;
     const [balt, baz] = sky.altaz(b[1], b[2]);
+    const onCard = (hip: number): XY => {
+      const s = star(hip)!;
+      return proj(...sky.altaz(s[1], s[2]), calt, caz);
+    };
     return {
       id,
       box: [cx - half, cy - half, 2 * half],
@@ -189,6 +196,13 @@ export function nightGeometry(lat: number, lon: number, date: string, guideId: s
       az: caz,
       where: where(calt, caz),
       brightest: { hip: pc.brightest, alt: balt, az: baz, where: where(balt, baz) },
+      ...(pc.art && {
+        art: {
+          file: pc.art.file,
+          size: pc.art.size,
+          matrix: affine3(pc.art.anchors.map(([, x, y]) => [x, y] as XY), pc.art.anchors.map(([hip]) => onCard(hip))),
+        },
+      }),
     };
   });
 

@@ -22,6 +22,14 @@ export interface Constellation {
   stars: number[];
 }
 
+/** Card-back art for a constellation: an image in `public/art/` and the pixel positions of three of its stars. */
+export interface FigureArt {
+  file: string;
+  /** Image width and height in pixels. */
+  size: [w: number, h: number];
+  anchors: [hip: number, x: number, y: number][];
+}
+
 /** A constellation in the game's pool, with its curated labels. */
 export interface PoolConstellation extends Constellation {
   type: ConstellationType;
@@ -29,10 +37,12 @@ export interface PoolConstellation extends Constellation {
   difficulty: Difficulty;
   /** Hipparcos number of the constellation's brightest catalogued star; ties go to the lower number. */
   brightest: number;
+  /** Outline art from Stellarium's western sky culture, where it has one. */
+  art?: FigureArt;
 }
 
 export interface SkyData {
-  /** Every star of magnitude `maxMag` or brighter, plus every stick-figure star, brightest first. */
+  /** Every star of magnitude `maxMag` or brighter, plus every stick-figure star and art anchor star, brightest first. */
   stars: Star[];
   maxMag: number;
   /** IAU (WGSN) star names by Hipparcos number, e.g. 24436 → "Rigel". */

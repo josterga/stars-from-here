@@ -2,6 +2,7 @@ import type {
   Constellation,
   ConstellationType,
   Difficulty,
+  FigureArt,
   Point,
   PoolConstellation,
   SkyData,
@@ -91,7 +92,11 @@ export interface BuildReport {
   unmatched: Record<string, number>;
 }
 
-export function buildSkyData(src: SkySources, types: TypeRow[]): { data: SkyData; report: BuildReport } {
+export function buildSkyData(
+  src: SkySources,
+  types: TypeRow[],
+  art: Record<string, FigureArt> = {},
+): { data: SkyData; report: BuildReport } {
   const catalog: Star[] = src.stars.features.map((f) => {
     const [lon, dec] = f.geometry.coordinates as [number, number];
     const bv = f.properties.bv === undefined || f.properties.bv === "" ? null : Number(f.properties.bv);
@@ -175,8 +180,20 @@ export function buildSkyData(src: SkySources, types: TypeRow[]): { data: SkyData
     if (!poolIds.has(t.id)) throw new Error(`Type row ${t.id} is not a pool constellation`);
   }
 
+  const catalogHips = new Set(catalog.map((s) => s[0]));
+  const anchorHips = new Set<number>();
+  for (const [id, a] of Object.entries(art)) {
+    const c = pool.find((p) => p.id === id);
+    if (!c) throw new Error(`Art for ${id}, which is not a pool constellation`);
+    for (const [hip] of a.anchors) {
+      if (!catalogHips.has(hip)) throw new Error(`Art anchor HIP ${hip} for ${id} is not in the star catalogue`);
+      anchorHips.add(hip);
+    }
+    c.art = a;
+  }
+
   const stars = catalog
-    .filter((s) => s[3] <= MAX_MAG || figureHips.has(s[0]))
+    .filter((s) => s[3] <= MAX_MAG || figureHips.has(s[0]) || anchorHips.has(s[0]))
     .sort((a, b) => a[3] - b[3] || a[0] - b[0]);
   const iau = parseIauNames(src.iauNames);
   const names: Record<string, string> = {};
@@ -192,3 +209,4 @@ export function buildSkyData(src: SkySources, types: TypeRow[]): { data: SkyData
 
   return { data: { stars, maxMag: MAX_MAG, names, desigs, starCons, pool, others }, report: { unmatched } };
 }
+

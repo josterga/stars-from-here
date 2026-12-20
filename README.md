@@ -56,18 +56,31 @@ Clearing site data resets both.
 
 ### Sky assets
 
-`scripts/build-data.ts` reads the d3-celestial copy and `IAU-CSN.txt` in `research/engine-spike/data/` and the type table in `docs/constellation-types.md`, and writes `src/data/generated/sky.json` (gitignored, about 116 KB, 50 KB gzipped):
+`scripts/build-data.ts` reads the d3-celestial copy and `IAU-CSN.txt` in `research/engine-spike/data/` and the type table in `docs/constellation-types.md`, and the card-art anchors in `content/art/anchors.json`, and writes `src/data/generated/sky.json` (gitignored, about 142 KB, 58 KB gzipped):
 
-- every star of magnitude 5.0 or brighter, plus every stick-figure star and Mira, with IAU names and Bayer or Flamsteed designations;
+- every star of magnitude 5.0 or brighter, plus every stick-figure star, every card-art anchor star, and Mira, with IAU names and Bayer or Flamsteed designations;
 - all 88 stick figures, with vertices exactly as in d3-celestial so the engine matches the Python reference;
 - each constellation's Latin genitive, for labels like "β Monocerotis";
-- the pool (d3-celestial ranks 1 and 2, 46 constellations) with each one's type, figure, difficulty, and brightest star.
+- the pool (d3-celestial ranks 1 and 2, 46 constellations) with each one's type, figure, difficulty, brightest star, and card art.
 
-The script stops with an error if a pool constellation has no row in the type table, or a row names a constellation outside the pool. It lists stick-figure vertices with no catalogue star within 0.05°.
+The script stops with an error if a pool constellation has no row in the type table, a row names a constellation outside the pool, or an art anchor names a constellation outside the pool or a star not in the catalogue. It lists stick-figure vertices with no catalogue star within 0.05°.
 
 It also writes `src/data/generated/places.json`: the 418 time-zone cities in tzdb's `zone.tab` (public domain, copied from `/usr/share/zoneinfo/zone.tab` into `research/engine-spike/data/`), each with its zone ID, city name, country, and coordinates.
 
 The same script checks the written card-back facts in `content/facts.yaml` against the style guide in `docs/fact-cards.md` (length, reading grade, color words, a source, verified status, and a checked date on every line) and writes `src/data/generated/facts.json`. It stops with every problem listed if a line breaks a rule. `research/playtest/build.py` uses these facts in place of the drafts when the file exists, so run `npm run data` before building a demo.
+
+### Card art
+
+Card backs draw each constellation's figure as white outlines behind the stick figure, adapted from Johan Meuris's illustrations for Stellarium's western sky culture (Free Art License). The images are in `public/art/` (43 lossless WebP files, about 430 KB; a night loads 3), with the credit and license text in `public/art/LICENSE.txt`, linked from every card back that shows art. `content/art/anchors.json` gives three anchor stars per image (Stellarium data, CC BY-SA; source and commit in `content/art/SOURCE.md`). The engine fits each image to the card with the affine map that puts those three stars on their projected positions (`CardGeometry.art`), so the art turns with the sky at every place and hour. Carina, Puppis, and Vela share the Argo Navis image. Triangulum Australe has no art and shows 🔺.
+
+To vendor the art again, from a checkout of the sky cultures at the commit in `content/art/SOURCE.md` (the `.venv` from the research spike section has Pillow and numpy):
+
+```sh
+git clone https://github.com/Stellarium/stellarium-skycultures "$TMPDIR/stellarium-skycultures"
+git -C "$TMPDIR/stellarium-skycultures" checkout 2d80ce70984c14bba7da2d31a0f9b27e292861c9
+npm run data
+.venv/bin/python -I scripts/vendor-art.py "$TMPDIR/stellarium-skycultures"
+```
 
 ### Puzzle schedule
 
@@ -169,5 +182,6 @@ The page is plain HTML, SVG, and JavaScript with the night's data inlined; no se
 - Star patterns: [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD license)
 - Star names: [IAU Catalog of Star Names](https://www.iau.org/public/themes/naming_stars/), IAU Working Group on Star Names (CC BY)
 - Sky positions, Moon, and planets: [astronomy-engine](https://github.com/cosinekitty/astronomy)
+- Constellation art: Johan Meuris, from [Stellarium's western sky culture](https://github.com/Stellarium/stellarium-skycultures) (Free Art License; anchor data CC BY-SA)
 - Time-zone cities: [tzdb](https://www.iana.org/time-zones) `zone.tab` (public domain)
 - Constellation facts: written in our own words and checked against Ian Ridpath's [Star Tales](http://www.ianridpath.com/startales/contents.html)

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import fixture from "./fixtures/geometry.json";
-import { nightGeometry, observingTime, where } from "./geometry";
+import { poolConstellation, star } from "../data";
+import { applyAffine } from "./affine";
+import { nightGeometry, observingTime, proj, SkyAt, where } from "./geometry";
 
 interface Place {
   lat: number; lon: number; date: string; guideId: string; picks: string[];
@@ -82,5 +84,33 @@ describe("where", () => {
     expect(where(40, 100)).toBe("halfway up in the east");
     expect(where(10, 350)).toBe("low in the north");
     expect(where(20, 337)).toBe("low in the northwest");
+  });
+});
+
+describe("card art", () => {
+  const cases = [
+    { name: "London", lat: 51.51, lon: -0.13, date: "2027-01-15", id: "Ori" },
+    { name: "Sydney", lat: -33.87, lon: 151.21, date: "2027-01-15", id: "Ori" },
+    { name: "Sydney", lat: -33.87, lon: 151.21, date: "2027-03-01", id: "Vel" },
+  ];
+
+  it.each(cases)("puts each anchor star on its card position: $id from $name", ({ lat, lon, date, id }) => {
+    const card = nightGeometry(lat, lon, date, "HIP 32349", [id]).cards[0]!;
+    const art = poolConstellation(id)!.art!;
+    const sky = new SkyAt(lat, lon, date);
+    expect(card.art?.file).toBe(art.file);
+    for (const [hip, x, y] of art.anchors) {
+      const s = star(hip)!;
+      const [px, py] = proj(...sky.altaz(s[1], s[2]), card.alt, card.az);
+      const [gx, gy] = applyAffine(card.art!.matrix, [x, y]);
+      expect(gx).toBeCloseTo(px, 9);
+      expect(gy).toBeCloseTo(py, 9);
+    }
+    const [a, b, c, d] = card.art!.matrix;
+    expect(a * d - b * c, "the art is not mirrored").toBeGreaterThan(0);
+  });
+
+  it("leaves a constellation without art without it", () => {
+    expect(nightGeometry(-33.87, 151.21, "2027-06-01", "HIP 71683", ["TrA"]).cards[0]!.art).toBeUndefined();
   });
 });

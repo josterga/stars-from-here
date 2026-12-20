@@ -14,4 +14,5 @@ Plans, designs, proposals, and decisions. One file per topic; branch plans live 
 | [constellation-pool.md](constellation-pool.md) | Picks per constellation per latitude band; guide star limit, altitude floor, and difficulty tiers | decided, 2026-12-14 |
 | [bonus-cards.md](bonus-cards.md) | Moon and planet bonus cards, set aside from the core loop | idea, 2026-12-14 |
 | [playtest-notes.md](playtest-notes.md) | Findings from playing the mockup, by night and place | ongoing |
+| [card-art.md](card-art.md) | Constellation art on the card backs: sources and licenses compared, Stellarium outlines chosen, fitting art to the card | done, 2026-12-20 |
 | [moon-anchor.md](moon-anchor.md) | Celestial-body guide model and the 2027 anchor study | adopted |

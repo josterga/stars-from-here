@@ -1,5 +1,6 @@
 /**
- * Build the app's compact sky assets from the d3-celestial copy, the IAU star names, and the curated type labels,
+ * Build the app's compact sky assets from the d3-celestial copy, the IAU star names, the curated type labels, and
+ * the card-back art anchors,
  * check the written card-back facts in content/facts.yaml, and list the time-zone cities from tzdb's zone.tab.
  * Usage: node scripts/build-data.ts
  */
@@ -24,7 +25,8 @@ const src: SkySources = {
 };
 const types = parseTypes(readFileSync(join(root, "docs", "constellation-types.md"), "utf8"));
 
-const { data, report } = buildSkyData(src, types);
+const art = JSON.parse(readFileSync(join(root, "content", "art", "anchors.json"), "utf8"));
+const { data, report } = buildSkyData(src, types, art);
 const text = JSON.stringify(data);
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, text);
@@ -48,6 +50,7 @@ console.log(`${placesOut.slice(root.length + 1)}: ${places.length} time-zone cit
 const unmatched = Object.entries(report.unmatched).map(([id, n]) => `${id} ${n}`);
 console.log(
   `${out.slice(root.length + 1)}: ${(text.length / 1024).toFixed(0)} KB, ${data.stars.length} stars, ` +
-    `${data.pool.length} pool + ${data.others.length} other constellations`,
+    `${data.pool.length} pool + ${data.others.length} other constellations, ` +
+    `${data.pool.filter((c) => c.art).length} with art`,
 );
 if (unmatched.length) console.log(`vertices with no catalogue star: ${unmatched.join(", ")}`);

@@ -126,4 +126,18 @@ describe("buildSkyData", () => {
     const extra = [...types, { id: "Ser", figure: "Serpent", type: "Animal" as const, difficulty: "Faint" as const }];
     expect(() => buildSkyData(source(), extra)).toThrow(/Ser is not a pool constellation/);
   });
+
+  const art = { file: "orion.webp", size: [512, 512] as [number, number], anchors: [[1, 10, 20], [2, 300, 40], [4, 200, 400]] as [number, number, number][] };
+
+  it("attaches art and keeps its faint anchor stars", () => {
+    const { data } = buildSkyData(source(), types, { Ori: art });
+    expect(data.pool[0]!.art).toEqual(art);
+    expect(data.stars.map((s) => s[0])).toContain(4);
+  });
+
+  it("fails on art outside the pool or an anchor star not in the catalogue", () => {
+    expect(() => buildSkyData(source(), types, { Ser: art })).toThrow(/Ser, which is not a pool constellation/);
+    const bad = { ...art, anchors: [[1, 0, 0], [2, 1, 0], [99, 0, 1]] as [number, number, number][] };
+    expect(() => buildSkyData(source(), types, { Ori: bad })).toThrow(/HIP 99 for Ori/);
+  });
 });
