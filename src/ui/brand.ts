@@ -35,7 +35,7 @@ export interface BrandRow {
 export function brandRow(parent: HTMLElement, opts: { timer?: boolean; onHelp: () => void; onMenu: () => void }): BrandRow {
   const row = h("div", { class: "top" }, parent);
   h("h1", { class: "brand", html: `${appIconSvg()}<span>Stars from Here</span>` }, row);
-  const timer = opts.timer ? h("span", { class: "timer", "aria-label": "Answering time" }, row) : undefined;
+  const timer = opts.timer ? h("span", { class: "timer", "aria-label": "Timer" }, row) : undefined;
   h("button", { class: "icon-btn", text: "?", "aria-label": "How to play", onclick: opts.onHelp }, row);
   h("button", { class: "icon-btn", html: "&#9776;", "aria-label": "Menu", onclick: opts.onMenu }, row);
   return { row, timer };

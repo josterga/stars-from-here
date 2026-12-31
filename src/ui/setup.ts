@@ -21,15 +21,15 @@ export function renderSetup(
   root.innerHTML = "";
   const main = h("main", { class: "setup" }, root);
   header(main);
-  h("p", { class: "lede", text: "A nightly puzzle from the real sky above you." }, main);
-  h("p", { class: "intro", text: "Each night at 9pm: find three constellations around tonight's guide star. Name them, then place them in the sky." }, main);
+  h("p", { class: "lede", text: "A daily constellation puzzle based on tonight's sky where you are." }, main);
+  h("p", { class: "intro", text: "Each night you get three constellations near a bright star or planet. Name each one, then find it in the sky." }, main);
 
   const globeBox = h("div", { class: "globe-box" }, main);
   const globe = makeGlobe(globeBox);
-  const caption = h("p", { class: "globe-cap", role: "status", text: "Tap below to find your sky" }, globeBox);
+  const caption = h("p", { class: "globe-cap", role: "status", text: "Set your location to get tonight's puzzle." }, globeBox);
 
   let picked: SavedLocation | null = null;
-  const start = h("button", { class: "primary wide", text: "Start tonight's sky", hidden: "", onclick: () => { if (picked) done(picked); } }, main);
+  const start = h("button", { class: "primary wide", text: "Play tonight's puzzle", hidden: "", onclick: () => { if (picked) done(picked); } }, main);
   const gps = h("button", { class: "primary wide loc", html: `${MINI_GLOBE}<span>Use my location</span>` }, main);
   const gpsText = gps.querySelector("span")!;
   const pickBtn = h("button", { class: "wide ghost", text: "Pick a city" }, main);
@@ -43,7 +43,7 @@ export function renderSetup(
     caption.innerHTML = "<b></b>, <span></span><br>";
     caption.querySelector("b")!.textContent = loc.place;
     caption.querySelector("span")!.textContent = bandText(loc.lat);
-    caption.append(`Everyone near ${bandText(loc.lat)} plays tonight's sky with you.`);
+    caption.append(`Everyone near ${bandText(loc.lat)} gets the same puzzle.`);
     start.hidden = false;
     gps.classList.remove("primary");
     gps.classList.toggle("found", loc.source === "gps");
@@ -52,12 +52,12 @@ export function renderSetup(
 
   gps.addEventListener("click", () => {
     if (!navigator.geolocation || !isSecureContext) {
-      caption.textContent = "This page can't use your location (browsers allow it only on secure https pages). Pick the nearest city instead.";
+      caption.textContent = "Location isn't available on this page. Pick a city instead.";
       return;
     }
     gps.disabled = true;
-    gpsText.textContent = "Finding you…";
-    caption.textContent = "Finding your place under the sky";
+    gpsText.textContent = "Locating…";
+    caption.textContent = "Getting your location…";
     globe.set("finding");
     navigator.geolocation.getCurrentPosition(
       (p) => {
@@ -72,8 +72,8 @@ export function renderSetup(
         if (picked) globe.set("found", picked.lat);
         else globe.set("idle");
         caption.textContent = err.code === err.PERMISSION_DENIED
-          ? "Location wasn't shared. Pick a city instead, or allow location for this site in your browser settings."
-          : "Your location couldn't be found. Pick a city instead.";
+          ? "Location access is blocked. Pick a city, or allow location in your browser settings."
+          : "Couldn't get your location. Pick a city instead.";
       },
       { enableHighAccuracy: false, timeout: 15_000, maximumAge: 3_600_000 },
     );

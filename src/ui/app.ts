@@ -62,12 +62,12 @@ function message(root: HTMLElement, store: Store, text: string, changeLocation?:
 }
 
 async function showNight(root: HTMLElement, store: Store, loc: SavedLocation, changeLocation: () => void): Promise<void> {
-  message(root, store, "Loading tonight's sky…");
+  message(root, store, "Loading…");
   let t: Tonight | null;
   try {
     t = await loadTonight(loc.lat, loc.lon);
   } catch {
-    return message(root, store, "Tonight's puzzle couldn't be loaded. Check your connection and reload.", changeLocation);
+    return message(root, store, "Couldn't load tonight's puzzle. Check your connection and try again.", changeLocation);
   }
   if (!t) return message(root, store, "There's no puzzle for this place tonight.", changeLocation);
   renderNight(root, store, loc, t, changeLocation);
@@ -88,7 +88,7 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
 
   const main = h("main", { id: "night" }, root);
   const progress = new ProgressRow(header, t.cards.length, main);
-  h("div", { class: "guide", html: `Tonight's constellations are near the ${t.guide.kind === "body" ? "planet" : "star"} <b></b>, ${t.guide.where} at ${t.time}.` }, main)
+  h("div", { class: "guide", html: `Guide ${t.guide.kind === "body" ? "planet" : "star"}: <b></b>, ${t.guide.where} at ${t.time}.` }, main)
     .querySelector("b")!.textContent = t.guide.name;
 
   const marks: boolean[][] = [];

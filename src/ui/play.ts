@@ -8,7 +8,7 @@ import { drawShape, drawSky, shapeBox } from "./sky";
 
 const TYPES: ConstellationType[] = ["Animal", "Person", "Creature", "Object"];
 /** Feedback words for how close a placement was (src/game/locate.ts, closeness). */
-const CLOSENESS = { "spot-on": "Spot on!", close: "Close enough: that counts.", nearly: "Nearly: just outside.", far: "Not quite." } as const;
+const CLOSENESS = { "spot-on": "Spot on.", close: "Correct.", nearly: "Just outside.", far: "Too far." } as const;
 const SLIDE_MS = 600;
 
 /** Move `g` from translate(dx, dy) to translate(0, 0) with an ease-out, then call `done`. */
@@ -82,7 +82,7 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
   const below = h("div", {}, parent);
 
   // 1 · Type
-  h("h2", { text: "What is this constellation a picture of?" }, flow);
+  h("h2", { text: "What does this constellation show?" }, flow);
   const t1 = h("div", { class: "chips grid" }, flow);
   const typeButtons = TYPES.map((ty) => h("button", { text: ty, onclick: () => chooseType(ty) }, t1));
   function chooseType(ty: string) {
@@ -96,7 +96,7 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
     });
     answered(ok);
     const box = h("div", {}, flow);
-    h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Yes" : "Not quite"}: it's ${article(c.type)}.` }, box);
+    h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Correct" : "No"}, it's ${article(c.type)}.` }, box);
     nameStep(box);
     step(box, pin);
   }
@@ -120,11 +120,11 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
       });
       answered(ok);
       const next = h("div", {}, flow);
-      h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Yes:" : "It's"} ${c.name}, the ${c.figure.toLowerCase()}.` }, next);
+      h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Correct" : "No"}, it's ${c.name}, the ${c.figure.toLowerCase()}.` }, next);
       card.flip(replaying);
       if (ctx.saved.drop) return locationStep();
       // Pause on the flipped card; the location tier starts when the player is ready.
-      const go = h("button", { class: "primary", text: "Find it in tonight's sky", style: "margin-top:4px", onclick: () => { go.remove(); ctx.clock.run(); locationStep(); } }, next);
+      const go = h("button", { class: "primary", text: "Find it in the sky", style: "margin-top:4px", onclick: () => { go.remove(); ctx.clock.run(); locationStep(); } }, next);
       if (!replaying) setTimeout(() => showStep(scroller, next, pin), 750); // after the flip, once the card has grown to fit its back
     }
     if (ctx.saved.name) chooseName(ctx.saved.name);
@@ -132,8 +132,8 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
 
   // 3 · Location
   function locationStep() {
-    h("h2", { text: `Where is ${c.name} in tonight's sky?` }, below);
-    h("div", { class: "note", text: "Tap to place the constellation, then lock it in." }, below);
+    h("h2", { text: `Where is ${c.name} tonight?` }, below);
+    h("div", { class: "note", text: "Tap the sky to place it, then tap Lock in." }, below);
     const { svg, unit, labels } = drawSky(below, t, `Tonight's sky around ${t.guide.name}`);
     for (const p of ctx.placed) {
       drawShape(svg, p.geo, "var(--landmark)", unit, "landmark");
@@ -180,7 +180,7 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
           const [mx, my] = [(pos![0] + cx0) / 2, (pos![1] + cy0) / 2];
           labels.near([mx, my, mx, my], `${Math.round(miss)}°`, "var(--text)");
         }
-        h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${CLOSENESS[closeness(miss, c.pass)]} Your outline (dashed) was ${Math.round(miss)}° from its center. ${c.name} is ${c.geo.where} tonight.` }, below);
+        h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${CLOSENESS[closeness(miss, c.pass)]} Your guess (dashed) was ${Math.round(miss)}° off. ${c.name} is ${c.geo.where}.` }, below);
         ctx.onDone(below);
       };
       // The placed outline slides from where it was dropped to the true position, then the answer is drawn.

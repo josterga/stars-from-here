@@ -17,7 +17,7 @@ function copyText(text: string): Promise<void> {
 
 /** The share sheet: the text, the phone's share menu where the browser has one, and Copy. */
 export function openShare(text: string): void {
-  const { body: m, close } = openSheet("Share tonight's result", { closeButton: false });
+  const { body: m, close } = openSheet("Share your result", { closeButton: false });
   h("div", { class: "share", text }, m);
   const row = h("div", { class: "modal-actions" }, m);
   h("button", { text: "Close", onclick: close }, row);
