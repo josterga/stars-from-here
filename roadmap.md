@@ -103,6 +103,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Revenue: schools and educators**: a classroom mode or license, built on the grade 5–7 facts. Status: idea, later
 
 ## Done
+- 2026-12-30 `docs/` kept local only: untracked and gitignored, so links to it resolve in a local checkout, not on GitHub (earlier copies remain in git history)
 - 2026-12-30 Name chosen: Stars from Here; app header, page title, share text, README, package name, and storage keys renamed (`starsfromhere.` keys)
 - 2026-12-20 Card-back art live: Stellarium outlines for 45 of 46 constellations, fitted by three anchor stars, credit linked to the Free Art License text
 - 2026-12-14 Launch 1 deploy: GitHub Actions workflow tests, builds, and publishes to GitHub Pages on every push to `main`
