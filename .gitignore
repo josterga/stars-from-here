@@ -6,4 +6,5 @@ node_modules/
 dist/
 src/data/generated/
 public/puzzles/
-docs/
+docs/*
+!docs/constellation-types.md
