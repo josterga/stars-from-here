@@ -7,7 +7,7 @@ import { h } from "./dom";
 export function renderSetup(root: HTMLElement, current: SavedLocation | null, done: (loc: SavedLocation) => void): void {
   root.innerHTML = "";
   const main = h("main", { class: "setup" }, root);
-  h("h1", { class: "brand", html: "<i>✦</i> Noctle" }, main);
+  h("h1", { class: "brand", html: "<i>✦</i> Stars from Here" }, main);
   h("p", { class: "lede", text: "Learn the sky above you tonight, 3 constellations at a time." }, main);
   h("p", { text: "Tonight's puzzle depends on where you are. Your location stays on this device; the puzzle uses your latitude, rounded to 5°." }, main);
 

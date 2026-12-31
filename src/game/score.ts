@@ -36,5 +36,5 @@ export interface ShareInput {
 export function shareText(s: ShareInput): string {
   const icon = s.guideKind === "body" ? "🪐" : "✦";
   const time = s.ms === undefined ? "" : ` · ⏱ ${formatTime(s.ms)}`;
-  return `Noctle ${nightLabel(s.date)} · 📍 ${s.place}, ${s.band}\n${icon} ${s.guideName} · ${s.marks.map(marksText).join(" ")}${time}\n${s.url}`;
+  return `Stars from Here ${nightLabel(s.date)} · 📍 ${s.place}, ${s.band}\n${icon} ${s.guideName} · ${s.marks.map(marksText).join(" ")}${time}\n${s.url}`;
 }

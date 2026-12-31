@@ -1,4 +1,4 @@
-/** What the app keeps on the device, in localStorage under the `noctle.` keys. */
+/** What the app keeps on the device, in localStorage under the `starsfromhere.` keys. */
 
 export interface SavedLocation {
   lat: number;
@@ -27,7 +27,7 @@ export interface Progress {
   ms?: number;
 }
 
-const KEYS = { location: "noctle.location", progress: "noctle.progress" } as const;
+const KEYS = { location: "starsfromhere.location", progress: "starsfromhere.progress" } as const;
 
 function read<T>(store: Storage, key: string): T | null {
   try {

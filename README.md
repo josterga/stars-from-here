@@ -1,4 +1,4 @@
-# Noctle
+# Stars from Here
 
 A nightly star hop: a daily browser game that teaches beginners to recognize the constellations above them tonight. Each night starts from tonight's guide, a planet or a bright star in the real evening sky at the player's location, with three constellation cards from the sky around it, each identified by type, name, and location. Everything runs on the device: no accounts, no backend.
 
@@ -49,8 +49,8 @@ The design direction (palette, dark only, scoring, share marks) is in `docs/desi
 
 | Key | Holds |
 |---|---|
-| `noctle.location` | latitude, longitude, source (`gps` or `zone`), the place name, and the puzzle night it was set on |
-| `noctle.progress` | tonight's date, band, the answers given on each card, and the answering time so far, saved after every answer and whenever the clock pauses; reopening resumes there, and a finished night reopens on its score card |
+| `starsfromhere.location` | latitude, longitude, source (`gps` or `zone`), the place name, and the puzzle night it was set on |
+| `starsfromhere.progress` | tonight's date, band, the answers given on each card, and the answering time so far, saved after every answer and whenever the clock pauses; reopening resumes there, and a finished night reopens on its score card |
 
 Clearing site data resets both.
 

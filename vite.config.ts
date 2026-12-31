@@ -5,7 +5,7 @@ import { defineConfig } from "vitest/config";
 // so a phone browser allows location and the share sheet (both need a secure page).
 export default defineConfig(({ mode }) => ({
   base: "./",
-  plugins: mode === "phone" ? [basicSsl({ name: "noctle-dev" })] : [],
+  plugins: mode === "phone" ? [basicSsl({ name: "starsfromhere-dev" })] : [],
   test: {
     include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
   },

@@ -30,7 +30,7 @@ export function mountApp(root: HTMLElement, store = new Store()): void {
 function message(root: HTMLElement, text: string, changeLocation?: () => void): void {
   root.innerHTML = "";
   const main = h("main", { class: "setup" }, root);
-  h("h1", { class: "brand", html: "<i>✦</i> Noctle" }, main);
+  h("h1", { class: "brand", html: "<i>✦</i> Stars from Here" }, main);
   h("p", { role: "status", text }, main);
   if (changeLocation) h("button", { text: "Change location", onclick: changeLocation }, main);
 }
@@ -51,7 +51,7 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
   root.innerHTML = "";
   const header = h("header", {}, root);
   const top = h("div", { class: "top" }, header);
-  h("h1", { class: "brand", html: "<i>✦</i> Noctle" }, top);
+  h("h1", { class: "brand", html: "<i>✦</i> Stars from Here" }, top);
   const timeEl = h("span", { class: "timer", "aria-label": "Answering time" }, top);
   const sub = h("div", { class: "sub" }, header);
   sub.append(`Tonight's sky from ${loc.place} · ${nightLabel(t.date)} · ${t.time} `);

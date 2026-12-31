@@ -25,7 +25,7 @@ describe("store", () => {
 
   it("ignores unreadable saved values", () => {
     const m = new MemoryStorage();
-    m.setItem("noctle.location", "{not json");
+    m.setItem("starsfromhere.location", "{not json");
     expect(new Store(m).location()).toBeNull();
   });
 });
