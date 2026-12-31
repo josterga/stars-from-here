@@ -56,8 +56,9 @@ export function scoreCard(parent: HTMLElement, x: ScoreInput, now = new Date()):
     date: t.date, place: x.place, band: t.bandShown, guideName: t.guide.name, guideKind: t.guide.kind,
     marks: x.marks, url: `${location.origin}${location.pathname}`, ms: x.ms,
   });
-  h("button", { class: "primary", text: "Share", style: "margin-top:8px", onclick: () => openShare(text) }, sc);
-  const toggle = h("button", { class: "toggle", text: "Show my guesses", "aria-pressed": "false" }, sc);
+  const row = h("div", { class: "score-actions" }, sc);
+  const toggle = h("button", { class: "toggle", text: "Show my guesses", "aria-pressed": "false" }, row);
+  h("button", { class: "primary", text: "Share", onclick: () => openShare(text) }, row);
   const { svg, unit, labels } = drawSky(sc, t, "Tonight's sky with all three constellations");
   // The player's guesses, drawn as on the location tier, hidden until the toggle shows them.
   const guesses = s("g", { style: "display:none", "pointer-events": "none" }, svg);

@@ -96,7 +96,7 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
     });
     answered(ok);
     const box = h("div", {}, flow);
-    h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Correct" : "No"}, it's ${article(c.type)}.` }, box);
+    h("div", { class: `msg verdict ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Correct" : "No"}, it's ${article(c.type)}.` }, box);
     nameStep(box);
     step(box, pin);
   }
@@ -120,12 +120,15 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
       });
       answered(ok);
       const next = h("div", {}, flow);
-      h("div", { class: `msg ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Correct" : "No"}, it's ${c.name}, the ${c.figure.toLowerCase()}.` }, next);
+      h("div", { class: `msg verdict ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Correct" : "No"}, it's ${c.name}, the ${c.figure.toLowerCase()}.` }, next);
+      // The answered questions give way to the card's facts: the verdicts stay as the record.
+      flow.querySelectorAll("h2, .chips").forEach((e) => e.remove());
+      pin.classList.add("free"); // before the flip, so the card measures its back at full width
       card.flip(replaying);
       if (ctx.saved.drop) return locationStep();
       // Pause on the flipped card; the location tier starts when the player is ready.
       const go = h("button", { class: "primary", text: "Find it in the sky", style: "margin-top:4px", onclick: () => { go.remove(); ctx.clock.run(); locationStep(); } }, next);
-      if (!replaying) setTimeout(() => showStep(scroller, next, pin), 750); // after the flip, once the card has grown to fit its back
+      if (!replaying) setTimeout(() => showStep(scroller, stage, null), 750); // after the flip: the facts, both verdicts, and the button
     }
     if (ctx.saved.name) chooseName(ctx.saved.name);
   }
