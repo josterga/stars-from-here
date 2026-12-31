@@ -30,11 +30,11 @@ export interface ShareInput {
 }
 
 /**
- * The share text: night, place, and band; the guide, one mark per tier per constellation, and the time; the URL.
+ * The share text: place, band, and night; the guide, one mark per tier per constellation, and the time; the URL.
  * A star guide is marked ✦ so it doesn't read as a right answer.
  */
 export function shareText(s: ShareInput): string {
   const icon = s.guideKind === "body" ? "🪐" : "✦";
   const time = s.ms === undefined ? "" : ` · ⏱ ${formatTime(s.ms)}`;
-  return `Stars from Here ${nightLabel(s.date)} · 📍 ${s.place}, ${s.band}\n${icon} ${s.guideName} · ${s.marks.map(marksText).join(" ")}${time}\n${s.url}`;
+  return `Stars from Here · 📍 ${s.place}, ${s.band} · ${nightLabel(s.date)}\n${icon} ${s.guideName} · ${s.marks.map(marksText).join(" ")}${time}\nPlay: ${s.url}`;
 }

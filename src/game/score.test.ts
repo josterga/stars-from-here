@@ -12,11 +12,11 @@ describe("share text", () => {
     expect(marksText([true, true, false])).toBe("⭐⭐▫️");
   });
 
-  it("writes the night, place, guide, marks, and URL", () => {
+  it("writes the place, night, guide, marks, and URL", () => {
     const base = { date: "2026-12-14", place: "Los Angeles", band: "35°N", url: "https://starsfromhere.com/" };
     const marks = [[true, true, false], [true, false, false], [false, true, false]];
     expect(shareText({ ...base, guideName: "Saturn", guideKind: "body", marks })).toBe(
-      "Stars from Here Dec 14–15 · 📍 Los Angeles, 35°N\n🪐 Saturn · ⭐⭐▫️ ⭐▫️▫️ ▫️⭐▫️\nhttps://starsfromhere.com/",
+      "Stars from Here · 📍 Los Angeles, 35°N · Dec 14–15\n🪐 Saturn · ⭐⭐▫️ ⭐▫️▫️ ▫️⭐▫️\nPlay: https://starsfromhere.com/",
     );
     expect(shareText({ ...base, guideName: "Alhena", guideKind: "star", marks })).toContain("✦ Alhena · ⭐⭐▫️");
     expect(shareText({ ...base, guideName: "Alhena", guideKind: "star", marks, ms: 102_400 })).toContain("▫️⭐▫️ · ⏱ 1:42\n");
