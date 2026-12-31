@@ -9,7 +9,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 ## Next steps
 1. Launch 1: check the live site on a phone (https://starsfromhere.com): location, the share sheet, and a full night.
 2. Name: run the web and app-store search for "Stars from Here game" and "Stars from Here app" before any public post.
-3. Domain (on hold): confirm `starsfromhere.com` and `starsfromhere.app` at a registrar and buy them; then point GitHub Pages at the domain. Every share text carries the page URL (`src/game/score.ts`). Home-screen label: the full name truncates under an icon ("Stars from …"), so the manifest's `short_name` should be short, e.g. "Stars".
+3. Home-screen label: the full name truncates under an icon ("Stars from …"), so the manifest's `short_name` should be short, e.g. "Stars".
 4. Before strangers see it: link previews, a cookieless counter, a home-screen manifest, a tip link, a feedback link, a `LICENSE`, and a press kit (see the launch ideas below).
 5. Soft launch to 30 to 100 players (friends, one astronomy club, one community) for 2 to 3 weeks; watch finish, next-day return, and share rates.
 6. Launch 2: choose the backend (recommended: Cloudflare Workers + D1), then add anonymous puzzle records, success measures, the speed ranking, and the streak.
@@ -104,6 +104,7 @@ Design settled on Variant C as the core loop: tonight's guide plus three constel
 - **Revenue: schools and educators**: a classroom mode or license, built on the grade 5–7 facts. Status: idea, later
 
 ## Done
+- 2026-12-31 Live at https://starsfromhere.com: Cloudflare DNS (DNS only) to GitHub Pages, Let's Encrypt certificate, HTTPS enforced; `www` and the github.io address redirect to it
 - 2026-12-30 `docs/` kept local only: untracked and gitignored, so links to it resolve in a local checkout, not on GitHub (earlier copies remain in git history)
 - 2026-12-30 Name chosen: Stars from Here; app header, page title, share text, README, package name, and storage keys renamed (`starsfromhere.` keys)
 - 2026-12-20 Card-back art live: Stellarium outlines for 45 of 46 constellations, fitted by three anchor stars, credit linked to the Free Art License text
