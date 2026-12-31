@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Verdict mockups</title>
+<style>
+  :root {
+    --bg: #05070f; --panel: #0d1322; --sky: #04060c; --text: #e8ecf4; --dim: #7f88a0;
+    --line: #5b8cff; --accent: #ffd479; --ok: #3fbf7f; --bad: #e0605e; --rule: #161d30;
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+  }
+  body { margin: 0; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .intro { color: var(--dim); margin: 0 0 24px; max-width: 75ch; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .cap { font-size: 15px; font-weight: 700; margin: 0 0 2px; }
+  .capnote { color: var(--dim); font-size: 13px; margin: 0 0 10px; max-width: 360px; min-height: 38px; }
+  .phone { width: 360px; height: 640px; border: 1px solid #27324f; border-radius: 28px; background: var(--bg);
+           overflow: hidden; box-sizing: border-box; padding: 12px 14px; position: relative; }
+
+  /* Card back, as in the app */
+  .back { background: var(--panel); border: 1px solid #1d263d; border-radius: 12px; padding: 6px;
+          display: grid; grid-template-columns: 58% 1fr; column-gap: 10px; align-items: center; }
+  .art { aspect-ratio: 1; border-radius: 10px; background: var(--sky); }
+  .art svg { width: 100%; height: 100%; display: block; }
+  .head h3 { margin: 0; font-size: 22px; line-height: 1.1; }
+  .head .fig { color: var(--accent); font-size: 15px; }
+  .head .kind { color: var(--dim); font-size: 13px; }
+  .head .count { margin-top: 10px; line-height: 1.1; }
+  .head .count b { display: block; font-size: 30px; }
+  .head .count span { color: var(--dim); font-size: 12px; }
+  .facts { grid-column: 1 / -1; font-size: 13px; margin: 6px 0 0; }
+  .facts b { color: var(--accent); margin-right: 4px; }
+
+  h2 { font-size: 17px; margin: 10px 0 6px; }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; }
+  .chip { border: 1px solid #27324f; background: #151d33; border-radius: 12px; padding: 7px 6px; text-align: center; font-size: 14px; line-height: 1.2; }
+  .chip small { display: block; font-size: 11px; opacity: .75; }
+  .chip.off { opacity: .4; }
+  .chip.ok { background: var(--ok); border-color: var(--ok); color: #04120a; }
+  .chip.bad { background: var(--bad); border-color: var(--bad); color: #1a0505; text-decoration: line-through; }
+  .msg { border-radius: 10px; padding: 6px 10px; margin: 6px 0; font-weight: 600; }
+  .msg.ok { background: var(--ok); color: #04120a; }
+  .msg.bad { background: var(--bad); color: #1a0505; }
+  .bar { position: absolute; left: 14px; right: 14px; bottom: 0; padding: 6px 0 10px; display: flex; justify-content: flex-end;
+         background: linear-gradient(to bottom, transparent, var(--bg) 35%); }
+  .go { background: var(--accent); color: #1a1405; font-weight: 700; border-radius: 999px; padding: 8px 14px; }
+
+  /* B: outlined picks, plain-text verdict */
+  .b .chip.ok { background: rgba(63, 191, 127, .14); color: var(--text); border: 1.5px solid var(--ok); }
+  .b .chip.bad { background: rgba(224, 96, 94, .14); color: var(--text); border: 1.5px solid var(--bad); }
+  .b .say { font-size: 14px; margin: 2px 0 4px; }
+  .b .say.ok { color: var(--ok); }
+  .b .say.bad { color: var(--bad); }
+
+  /* C: verdict folded into the buttons */
+  .c .chip { position: relative; }
+  .c .chip.ok::before { content: "✓ "; font-weight: 700; }
+  .c .chip.bad::before { content: "✗ "; font-weight: 700; }
+  .c .chip.bad { text-decoration: none; }
+  .c .chip.bad .nm { text-decoration: line-through; }
+
+  /* D: answered questions faded once the card flips */
+  .d .answered { opacity: .55; }
+  .d .answered .chip.off { opacity: .5; }
+</style>
+</head>
+<body>
+<h1>Verdict mockups</h1>
+<p class="intro">After the name question: the flipped card on top, then the two answered questions with the player's picks (a wrong type, then a wrong name). Four ways to show right and wrong, 360 px phone width.</p>
+<div class="row" id="row"></div>
+
+<script>
+// A small Orion for the card art: stick figure in gold.
+const pts = [[30, 18], [44, 22], [56, 16], [64, 30], [40, 40], [52, 46], [60, 44], [48, 60], [36, 78], [68, 76]];
+const segs = [[0, 1], [1, 2], [2, 3], [1, 4], [4, 5], [5, 6], [6, 3], [5, 7], [7, 8], [7, 9]];
+const art = `<svg viewBox="0 0 100 100">${segs.map(([a, b]) => `<line x1="${pts[a][0]}" y1="${pts[a][1]}" x2="${pts[b][0]}" y2="${pts[b][1]}" stroke="#ffd479" stroke-width="1" />`).join("")}${pts.map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="${k === 4 || k === 9 ? 2.6 : 1.6}" fill="#e8ecf4"/>`).join("")}</svg>`;
+const card = `<div class="back"><div class="art">${art}</div><div class="head"><h3>Orion</h3><div class="fig">The hunter</div><div class="kind">Person</div>
+  <div class="count"><b>23</b><span>stars in its figure</span></div></div>
+  <div class="facts"><b>Story</b>In Greek myth, a scorpion killed the hunter. The two were placed on opposite sides of the sky.</div></div>`;
+
+const chip = (name, sub, cls = "off") => `<div class="chip ${cls}"><span class="nm">${name}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
+const q1 = (v) => `<h2>What does this constellation show?</h2><div class="chips">${chip("Animal", "", "bad")}${chip("Person", "", "ok")}${chip("Creature")}${chip("Object")}</div>${v("No, it's a person.")}`;
+const q2 = (v) => `<h2>Which person is it?</h2><div class="chips">${chip("Cassiopeia", "queen", "bad")}${chip("Cepheus", "king")}${chip("Orion", "hunter", "ok")}${chip("Perseus", "hero")}</div>${v("No, it's Orion, the hunter.")}`;
+
+const variants = [
+  { cls: "a", name: "A. Now: solid bars", note: "Solid red or green buttons and a solid verdict bar under each question.",
+    v: (t) => `<div class="msg bad">${t}</div>` },
+  { cls: "b", name: "B. Outlined picks, plain-text verdict", note: "Picks get a colored outline and a light tint; the verdict is one line of colored text.",
+    v: (t) => `<div class="say bad">✗ ${t.replace("No, it", "It")}</div>` },
+  { cls: "c", name: "C. Verdict in the buttons", note: "✓ and ✗ on the picked buttons say it all; no separate verdict line.",
+    v: () => "" },
+  { cls: "d", name: "D. Faded after the flip", note: "As now, but the answered questions drop to about half strength once the card flips, so the facts lead.",
+    v: (t) => `<div class="msg bad">${t}</div>`, wrap: true },
+];
+
+const row = document.getElementById("row");
+for (const x of variants) {
+  const answers = q1(x.v) + q2(x.v);
+  row.insertAdjacentHTML("beforeend", `<div class="${x.cls}"><p class="cap">${x.name}</p><p class="capnote">${x.note}</p>
+    <div class="phone">${card}${x.wrap ? `<div class="answered">${answers}</div>` : answers}<div class="bar"><span class="go">Find it in the sky</span></div></div></div>`);
+}
+</script>
+</body>
+</html>
