@@ -21,8 +21,9 @@ export function renderSetup(
   root.innerHTML = "";
   const main = h("main", { class: "setup" }, root);
   header(main);
-  h("p", { class: "lede", text: "A daily constellation puzzle based on tonight's sky where you are." }, main);
-  h("p", { class: "intro", text: "Each night you get three constellations near a bright star or planet. Name each one, then find it in the sky." }, main);
+  h("p", { class: "kicker", text: "A daily puzzle game that answers one question:" }, main);
+  h("p", { class: "lede quote", text: "“What stars can I see from here?”" }, main);
+  h("p", { class: "intro", text: "Each night, three constellations near a bright star or planet. Name each one, then find it in the sky." }, main);
 
   const globeBox = h("div", { class: "globe-box" }, main);
   const globe = makeGlobe(globeBox);
