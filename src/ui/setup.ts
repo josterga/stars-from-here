@@ -41,6 +41,7 @@ export function renderSetup(
   const found = (loc: SavedLocation) => {
     picked = loc;
     globe.set("found", loc.lat);
+    globe.sky(loc.lat, loc.lon);
     caption.innerHTML = "<b></b>, <span></span><br>";
     caption.querySelector("b")!.textContent = loc.place;
     caption.querySelector("span")!.textContent = bandText(loc.lat);
@@ -82,6 +83,9 @@ export function renderSetup(
 
   const zone = placeForZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
   const preset = current?.source === "zone" ? placesData.find((p) => p.name === current.place) : zone;
+  // Tonight's stars behind the globe, for the saved place or the browser's time-zone city until a place is set.
+  const first = current ?? zone;
+  if (first) globe.sky(first.lat, first.lon);
   for (const p of placesData) h("option", { value: p.tz, text: `${p.name} (${p.country})` }, select);
   if (preset) select.value = preset.tz;
   const useCity = () => {

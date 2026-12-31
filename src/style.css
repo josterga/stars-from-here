@@ -84,7 +84,9 @@ button.icon-btn:hover:not(:disabled) { --ring: var(--line); }
 
 /* Setup: the globe and the location buttons. */
 .globe-box { text-align: center; margin: 10px 0 4px; }
-svg.globe { display: block; width: 196px; height: 196px; margin: 0 auto; }
+svg.globe { display: block; width: 100%; max-width: 420px; aspect-ratio: 360 / 230; margin: 0 auto; }
+.globe-sky { opacity: 0; transition: opacity 0.6s; }
+.globe-sky.shown { opacity: 1; }
 .globe-cap { color: var(--dim); font-size: 13px; margin: 4px 0 0; min-height: 38px; }
 .globe-cap b { color: var(--accent); }
 .globe-pin { opacity: 0; transform: translateY(-14px); transform-box: fill-box; transform-origin: center bottom; transition: opacity 0.3s, transform 0.45s cubic-bezier(0.3, 1.6, 0.6, 1); }
@@ -206,7 +208,7 @@ svg.sky { width: 100%; aspect-ratio: 1; display: block; margin: 4px 0 6px; borde
 @keyframes tw { from { opacity: 0.5; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .tw { animation: none; }
-  .flip .inner, .slot, .globe-pin, input.switch, input.switch::after { transition: none; }
+  .flip .inner, .slot, .globe-pin, .globe-sky, input.switch, input.switch::after { transition: none; }
   svg.globe.found .globe-pulse { animation: none; opacity: 0.4; }
 }
 
