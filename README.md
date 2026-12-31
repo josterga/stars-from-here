@@ -182,7 +182,7 @@ The page is plain HTML, SVG, and JavaScript with the night's data inlined; no se
 ## Credits
 
 - Star patterns: [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD license)
-- Star names: [IAU Catalog of Star Names](https://www.iau.org/public/themes/naming_stars/), IAU Working Group on Star Names (CC BY)
+- Star names: [IAU Catalog of Star Names](https://exopla.net/star-names/modern-iau-star-names/), IAU Working Group on Star Names (CC BY)
 - Sky positions, Moon, and planets: [astronomy-engine](https://github.com/cosinekitty/astronomy)
 - Constellation art: Johan Meuris, from [Stellarium's western sky culture](https://github.com/Stellarium/stellarium-skycultures) (Free Art License; anchor data CC BY-SA)
 - Time-zone cities: [tzdb](https://www.iana.org/time-zones) `zone.tab` (public domain)
