@@ -179,6 +179,10 @@ The page is plain HTML, SVG, and JavaScript with the night's data inlined; no se
 - [docs/](docs/): plans, designs, decisions
 - [docs/tonights-sky.md](docs/tonights-sky.md): game design
 
+## License
+
+All rights reserved; see `LICENSE`. The third-party data and art listed below keep their own licenses.
+
 ## Credits
 
 - Star patterns: [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD license)

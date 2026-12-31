@@ -1,0 +1,15 @@
+Copyright (c) 2026 James Ostergaard. All rights reserved.
+
+The source code, design, and written content in this repository, including
+the constellation facts, are not licensed for reuse. They may not be copied,
+modified, distributed, or used to make other works without written permission.
+
+Third-party material in this repository keeps its own license:
+
+- research/engine-spike/data/: star and constellation data from d3-celestial
+  by Olaf Frohn, BSD license (research/engine-spike/data/LICENSE); IAU-CSN.txt
+  from the IAU Catalog of Star Names, CC BY; zone.tab from tzdb, public domain.
+- public/art/: constellation art adapted from Johan Meuris's illustrations for
+  Stellarium, Free Art License (public/art/LICENSE.txt); the art anchor data in
+  content/art/ is CC BY-SA.
+- astronomy-engine, installed as a dependency, MIT license.
