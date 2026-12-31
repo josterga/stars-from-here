@@ -113,8 +113,12 @@ button {
 button:hover:not(:disabled) { border-color: var(--line); }
 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 button:disabled { opacity: 0.4; cursor: default; }
-button.ok { background: var(--ok); border-color: var(--ok); color: #04120a; opacity: 1; }
-button.bad { background: var(--bad); border-color: var(--bad); color: #1a0505; opacity: 1; text-decoration: line-through; }
+/* An answered choice: a colored outline, a light tint, and ✓ or ✗, so it never depends on color alone. */
+button.ok, button.bad { opacity: 1; color: var(--text); border-width: 1.5px; }
+button.ok { background: rgba(63, 191, 127, 0.14); border-color: var(--ok); }
+button.bad { background: rgba(224, 96, 94, 0.14); border-color: var(--bad); }
+button.ok::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+button.bad::before { content: "✗ "; color: var(--bad); font-weight: 700; }
 /* Primary buttons sit on the right, within thumb reach. */
 button.primary { background: var(--accent); border-color: var(--accent); color: #1a1405; font-weight: 700; display: block; margin-left: auto; }
 button.link { background: none; border: 0; padding: 0; color: var(--line); font-size: 13px; text-decoration: underline; }
@@ -137,9 +141,8 @@ h2 { font-size: 17px; margin: 10px 0 6px; }
 .msg.ok { border-color: var(--ok); }
 .msg.bad { border-color: var(--bad); }
 /* The verdicts after the type and name questions: solid green or red. */
-.msg.verdict { border: 0; border-radius: 10px; font-weight: 600; }
-.msg.verdict.ok { background: var(--ok); color: #04120a; }
-.msg.verdict.bad { background: var(--bad); color: #1a0505; }
+/* Read out by screen readers, not shown: the answered buttons already show the verdict. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .note { color: var(--dim); font-size: 13px; }
 .divider { border: 0; border-top: 1px solid var(--rule); margin: 14px 0 0; }
 .score-total { font-size: 28px; margin: 4px 0; }

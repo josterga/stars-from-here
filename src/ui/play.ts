@@ -96,9 +96,9 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
     });
     answered(ok);
     const box = h("div", {}, flow);
-    h("div", { class: `msg verdict ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Correct" : "No"}, it's ${article(c.type)}.` }, box);
+    h("div", { class: "sr-only", role: "status", text: `${ok ? "Correct" : "No"}, it's ${article(c.type)}.` }, box);
     nameStep(box);
-    step(box, pin);
+    step(flow, pin); // the type question stays in view, its answer marked, with the name question below
   }
 
   // 2 · Name
@@ -120,7 +120,7 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
       });
       answered(ok);
       const next = h("div", {}, flow);
-      h("div", { class: `msg verdict ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Correct" : "No"}, it's ${c.name}, the ${c.figure.toLowerCase()}.` }, next);
+      h("div", { class: "sr-only", role: "status", text: `${ok ? "Correct" : "No"}, it's ${c.name}, the ${c.figure.toLowerCase()}.` }, next);
       // The card stops pinning and flips in place to its facts, above the answered questions.
       const onScreen = pin.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
       pin.classList.add("free"); // before the flip, so the card measures its back at full width
