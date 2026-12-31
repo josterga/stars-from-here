@@ -122,6 +122,7 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
       const next = h("div", {}, flow);
       h("div", { class: `msg verdict ${ok ? "ok" : "bad"}`, role: "status", text: `${ok ? "Correct" : "No"}, it's ${c.name}, the ${c.figure.toLowerCase()}.` }, next);
       // The card stops pinning and flips in place to its facts, above the answered questions.
+      const onScreen = pin.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
       pin.classList.add("free"); // before the flip, so the card measures its back at full width
       card.flip(replaying);
       if (ctx.saved.drop) return locationStep();
@@ -129,10 +130,12 @@ export function playCard(parent: HTMLElement, c: TonightCard, ctx: PlayContext):
       // The button stays pinned to the bottom of the screen while the card and its questions are in view.
       const bar = h("div", { class: "action-bar" }, stage);
       h("button", { class: "primary", text: "Find it in the sky", onclick: () => { bar.remove(); ctx.clock.run(); locationStep(); } }, bar);
-      // Bring the card into view as it flips, its facts first and the answered questions below.
+      // Keep the card where it was on screen as it unpins, so it flips without the page moving.
       if (!replaying) {
         unfill(scroller);
-        scroller.scrollTo({ top: stage.offsetTop, behavior: "smooth" });
+        stage.style.minHeight = `${scroller.clientHeight - Math.min(0, onScreen)}px`; // tall enough to scroll there
+        stage.setAttribute("data-fill", "");
+        scroller.scrollTop = pin.offsetTop - onScreen;
       }
     }
     if (ctx.saved.name) chooseName(ctx.saved.name);
