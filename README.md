@@ -37,9 +37,10 @@ The live site is GitHub Pages at https://josterga.github.io/astronomy-game/. Eve
 
 ### How the app plays
 
-1. **Setup** (first visit): the browser's location, or the nearest time-zone city picked from a list, preset from the browser's time zone. The location is saved as the default and can be changed ("Change" in the header) only on a later puzzle day, before that day's puzzle is started. The puzzle uses the latitude rounded to a 5° band; the place name shown and shared is the nearest time-zone city.
+1. **Setup** (first visit): the browser's location, or the nearest time-zone city picked from a list, preset from the browser's time zone. A globe lights the player's 5° latitude band, and Start saves the location and opens the night. The location can be changed (Menu → Location) only on a later puzzle day, before that day's puzzle is started. The puzzle uses the latitude rounded to a 5° band; the place name shown and shared is the nearest time-zone city.
 2. **Night:** tonight's guide, a progress row, and three cards. Each card asks the type, then the name, flips to its facts, then asks the player to tap where the constellation sits on the sky around the guide. A placement counts if it's within half the figure's radius of its center, kept between 4° and 12° (`src/engine/figure.ts`).
-3. **Score card:** the score out of 9 and the answering time (a clock that runs only while a question is open, shown in the header while playing), the time until the next puzzle (local sunrise), Share (text, the phone's share menu, Copy), and tonight's sky with all three constellations; tapping one scrolls back to its card.
+3. **Header, on every screen:** the app icon and name, the answering time while playing, **?** (how to play) and **☰** (the menu: location, show the clock, clear data on this device, how to play, credits). Under it on the night: the place, and the night and puzzle time.
+4. **Score card:** the score out of 9 and the answering time (a clock that runs only while a question is open, shown in the header while playing), the time until the next puzzle (local sunrise), Share (text, the phone's share menu, Copy), and tonight's sky with all three constellations; tapping one scrolls back to its card.
 
 The design direction (palette, dark only, scoring, share marks) is in `docs/design-direction.md`.
 
@@ -50,9 +51,10 @@ The design direction (palette, dark only, scoring, share marks) is in `docs/desi
 | Key | Holds |
 |---|---|
 | `starsfromhere.location` | latitude, longitude, source (`gps` or `zone`), the place name, and the puzzle night it was set on |
+| `starsfromhere.settings` | menu settings: whether the clock shows while playing |
 | `starsfromhere.progress` | tonight's date, band, the answers given on each card, and the answering time so far, saved after every answer and whenever the clock pauses; reopening resumes there, and a finished night reopens on its score card |
 
-Clearing site data resets both.
+Clearing site data, or Menu → Clear data on this device, resets all three.
 
 ### Sky assets
 

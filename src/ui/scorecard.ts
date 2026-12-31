@@ -2,6 +2,7 @@ import { formatTime } from "../game/clock";
 import { shareText } from "../game/score";
 import type { Tonight } from "../game/tonight";
 import { h, points, s } from "./dom";
+import { openSheet } from "./sheet";
 import { drawShape, drawSky, shapeBox } from "./sky";
 
 function copyText(text: string): Promise<void> {
@@ -16,14 +17,9 @@ function copyText(text: string): Promise<void> {
 
 /** The share sheet: the text, the phone's share menu where the browser has one, and Copy. */
 export function openShare(text: string): void {
-  const bg = h("div", { class: "modal-bg", onclick: (e) => { if (e.target === bg) close(); } }, document.body);
-  const m = h("div", { class: "modal", role: "dialog", "aria-modal": "true", "aria-label": "Share tonight's result" }, bg);
-  h("h2", { text: "Share tonight's result" }, m);
+  const { body: m, close } = openSheet("Share tonight's result", { closeButton: false });
   h("div", { class: "share", text }, m);
   const row = h("div", { class: "modal-actions" }, m);
-  const close = () => { bg.remove(); document.removeEventListener("keydown", onKey); };
-  const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
-  document.addEventListener("keydown", onKey);
   h("button", { text: "Close", onclick: close }, row);
   const copy = h("button", { text: "Copy", onclick: () => { void copyText(text).then(() => { copy.textContent = "Copied"; }); } }, row);
   if (navigator.share) h("button", { class: "primary", text: "Share…", onclick: () => { navigator.share({ text }).catch(() => {}); } }, row);

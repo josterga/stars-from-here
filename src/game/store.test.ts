@@ -28,6 +28,28 @@ describe("store", () => {
     m.setItem("starsfromhere.location", "{not json");
     expect(new Store(m).location()).toBeNull();
   });
+
+  it("keeps settings, defaulting the clock to shown", () => {
+    const m = new MemoryStorage();
+    const s = new Store(m);
+    expect(s.settings()).toEqual({ showClock: true });
+    s.setSettings({ showClock: false });
+    expect(new Store(m).settings()).toEqual({ showClock: false });
+    m.setItem("starsfromhere.settings", "{not json");
+    expect(s.settings()).toEqual({ showClock: true });
+  });
+
+  it("clears only its own keys", () => {
+    const m = new MemoryStorage();
+    const s = new Store(m);
+    s.setLocation({ lat: 34, lon: -118, source: "zone", place: "Los Angeles" });
+    s.setProgress({ date: "2026-12-14", band: "35N", cards: [] });
+    s.setSettings({ showClock: false });
+    m.setItem("other.app", "keep");
+    s.clear();
+    expect(m.length).toBe(1);
+    expect(m.getItem("other.app")).toBe("keep");
+  });
 });
 
 describe("changing location", () => {

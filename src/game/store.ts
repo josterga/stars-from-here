@@ -27,7 +27,16 @@ export interface Progress {
   ms?: number;
 }
 
-const KEYS = { location: "starsfromhere.location", progress: "starsfromhere.progress" } as const;
+/** Player settings, from the menu. */
+export interface Settings {
+  /** Show the running answering time in the header while playing; it is measured either way. */
+  showClock: boolean;
+}
+
+export const DEFAULT_SETTINGS: Settings = { showClock: true };
+
+const PREFIX = "starsfromhere.";
+const KEYS = { location: `${PREFIX}location`, progress: `${PREFIX}progress`, settings: `${PREFIX}settings` } as const;
 
 function read<T>(store: Storage, key: string): T | null {
   try {
@@ -55,6 +64,23 @@ export class Store {
   }
   setProgress(p: Progress): void {
     this.store.setItem(KEYS.progress, JSON.stringify(p));
+  }
+
+  settings(): Settings {
+    return { ...DEFAULT_SETTINGS, ...read<Partial<Settings>>(this.store, KEYS.settings) };
+  }
+  setSettings(v: Settings): void {
+    this.store.setItem(KEYS.settings, JSON.stringify(v));
+  }
+
+  /** Removes everything the app saved on this device, and nothing else. */
+  clear(): void {
+    const mine: string[] = [];
+    for (let k = 0; k < this.store.length; k++) {
+      const key = this.store.key(k);
+      if (key?.startsWith(PREFIX)) mine.push(key);
+    }
+    for (const key of mine) this.store.removeItem(key);
   }
 }
 

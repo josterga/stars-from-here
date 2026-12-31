@@ -3,63 +3,88 @@ import { nightDate } from "../engine/night";
 import { Clock, formatTime } from "../game/clock";
 import { canChangeLocation, Store, type SavedLocation } from "../game/store";
 import { loadTonight, type Tonight, type TonightCard } from "../game/tonight";
+import { brandRow } from "./brand";
 import { figureSvg } from "./card";
 import { h } from "./dom";
+import { openHelp, openMenu, type MenuContext } from "./menu";
 import { playCard, showStep, unfill } from "./play";
 import { ProgressRow } from "./progress";
 import { scoreCard } from "./scorecard";
 import { renderSetup } from "./setup";
 import { ensureGlow } from "./stars";
 
+const PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-3-5-7-8-7-13a7 7 0 1 1 14 0c0 5-4 8-7 13z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="var(--bg)"/></svg>`;
+
 /** The running night's clock ticker and background listener, replaced when the night is drawn again. */
 let tick: number | undefined;
 let onVisibility: (() => void) | undefined;
 
+/** The menu's settings for a screen; `canChange` and `onClock` differ between setup and the night. */
+function menuFor(store: Store, root: HTMLElement, loc: SavedLocation | null, changeLocation: () => void,
+  canChange: () => boolean, onClock?: (show: boolean) => void): MenuContext {
+  return {
+    loc,
+    canChange,
+    changeLocation,
+    settings: () => store.settings(),
+    setSettings: (v) => { store.setSettings(v); onClock?.(v.showClock); },
+    clearData: () => {
+      clearInterval(tick);
+      store.clear();
+      mountApp(root, store);
+    },
+  };
+}
+
 export function mountApp(root: HTMLElement, store = new Store()): void {
   ensureGlow();
+  const setup = (current: SavedLocation | null) =>
+    renderSetup(root, current, start, (parent) => {
+      brandRow(parent, { onHelp: openHelp, onMenu: () => openMenu(menuFor(store, root, null, () => {}, () => false)) });
+    });
   const start = (picked: SavedLocation) => {
     const loc = { ...picked, setFor: nightDate(new Date(), picked.lat, picked.lon) };
     store.setLocation(loc);
-    void showNight(root, store, loc, () => renderSetup(root, loc, start));
+    void showNight(root, store, loc, () => setup(loc));
   };
   const loc = store.location();
-  if (loc) void showNight(root, store, loc, () => renderSetup(root, loc, start));
-  else renderSetup(root, null, start);
+  if (loc) void showNight(root, store, loc, () => setup(loc));
+  else setup(null);
 }
 
-function message(root: HTMLElement, text: string, changeLocation?: () => void): void {
+function message(root: HTMLElement, store: Store, text: string, changeLocation?: () => void): void {
   root.innerHTML = "";
   const main = h("main", { class: "setup" }, root);
-  h("h1", { class: "brand", html: "<i>✦</i> Stars from Here" }, main);
+  const loc = store.location();
+  brandRow(main, { onHelp: openHelp, onMenu: () => openMenu(menuFor(store, root, loc, changeLocation ?? (() => {}), () => !!changeLocation)) });
   h("p", { role: "status", text }, main);
   if (changeLocation) h("button", { text: "Change location", onclick: changeLocation }, main);
 }
 
 async function showNight(root: HTMLElement, store: Store, loc: SavedLocation, changeLocation: () => void): Promise<void> {
-  message(root, "Loading tonight's sky…");
+  message(root, store, "Loading tonight's sky…");
   let t: Tonight | null;
   try {
     t = await loadTonight(loc.lat, loc.lon);
   } catch {
-    return message(root, "Tonight's puzzle couldn't be loaded. Check your connection and reload.", changeLocation);
+    return message(root, store, "Tonight's puzzle couldn't be loaded. Check your connection and reload.", changeLocation);
   }
-  if (!t) return message(root, "There's no puzzle for this place tonight.", changeLocation);
+  if (!t) return message(root, store, "There's no puzzle for this place tonight.", changeLocation);
   renderNight(root, store, loc, t, changeLocation);
 }
 
 function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Tonight, changeLocation: () => void): void {
   root.innerHTML = "";
   const header = h("header", {}, root);
-  const top = h("div", { class: "top" }, header);
-  h("h1", { class: "brand", html: "<i>✦</i> Stars from Here" }, top);
-  const timeEl = h("span", { class: "timer", "aria-label": "Answering time" }, top);
-  const sub = h("div", { class: "sub" }, header);
-  sub.append(`Tonight's sky from ${loc.place} · ${nightLabel(t.date)} · ${t.time} `);
-  const change = h("button", { class: "link", text: "Change", "aria-label": "Change location", onclick: changeLocation }, sub);
   const saved = store.progress(t.date, t.band);
   // Location is set once per puzzle day: it can change only on a later night, before that night's puzzle starts.
-  const lockChange = () => { if (!canChangeLocation(loc, saved, t.date)) change.remove(); };
-  lockChange();
+  const showClock = (show: boolean) => { timeEl.hidden = !show; };
+  const menu = menuFor(store, root, loc, changeLocation, () => canChangeLocation(loc, saved, t.date), showClock);
+  const timeEl = brandRow(header, { timer: true, onHelp: openHelp, onMenu: () => openMenu(menu) }).timer!;
+  showClock(store.settings().showClock);
+  const meta = h("div", { class: "meta" }, header);
+  h("span", { class: "place", html: PIN, title: `Tonight's sky from ${loc.place}` }, meta).append(loc.place);
+  h("span", { class: "when", text: `${nightLabel(t.date)} · ${t.time}` }, meta);
 
   const main = h("main", { id: "night" }, root);
   const progress = new ProgressRow(header, t.cards.length, main);
@@ -115,7 +140,6 @@ function renderNight(root: HTMLElement, store: Store, loc: SavedLocation, t: Ton
         saved.cards[k] = answers;
         saved.ms = Math.round(clock.elapsed());
         store.setProgress(saved);
-        lockChange();
       },
       clock: timer,
       onDone: (box) => {
