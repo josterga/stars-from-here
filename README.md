@@ -31,7 +31,7 @@ To try the app on a phone, run `npm run dev:phone` and open the **Network** URL 
 
 ### Deploy
 
-The live site is GitHub Pages at https://josterga.github.io/astronomy-game/. Every push to `main` runs `.github/workflows/deploy.yml`: install, `npm test`, `npm run build`, then publish `dist/` to Pages. A failing test stops the run, so nothing broken is published. To redeploy without a push: Actions → "Test and deploy" → "Run workflow". The repository's Pages source is set to "GitHub Actions" (Settings → Pages).
+The live site is https://starsfromhere.com, served by GitHub Pages from the repository `josterga/stars-from-here` (custom domain set in Settings → Pages; DNS at Cloudflare: the apex `A` and `AAAA` records to GitHub Pages, `www` as a `CNAME` to `josterga.github.io`, all DNS only). Every push to `main` runs `.github/workflows/deploy.yml`: install, `npm test`, `npm run build`, then publish `dist/` to Pages. A failing test stops the run, so nothing broken is published. To redeploy without a push: Actions → "Test and deploy" → "Run workflow". The repository's Pages source is set to "GitHub Actions" (Settings → Pages).
 
 `main` is protected: force-pushes and deleting it are blocked, admins included.
 
