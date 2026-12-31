@@ -130,7 +130,8 @@ h2 { font-size: 17px; margin: 10px 0 6px; }
 .chips.grid { display: grid; grid-template-columns: 1fr 1fr; }
 .chips.grid button { padding: 7px 6px; }
 /* Pinned to the bottom of the scrolling night while its section is on screen. */
-.action-bar { position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: flex-end; padding: 6px 0 calc(8px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, transparent, var(--bg) 35%); }
+/* Offset by the night's bottom padding, so the bar sits on the screen's bottom edge. */
+.action-bar { position: sticky; bottom: calc(-48px - env(safe-area-inset-bottom)); z-index: 5; display: flex; justify-content: flex-end; padding: 6px 0 calc(8px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, transparent, var(--bg) 35%); }
 .action-bar button.primary { margin-left: 0; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); }
 .msg { background: var(--panel); border-left: 3px solid var(--line); padding: 6px 10px; margin: 6px 0; border-radius: 4px; }
 .msg.ok { border-color: var(--ok); }
