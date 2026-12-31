@@ -18,7 +18,11 @@ function copyText(text: string): Promise<void> {
 /** The share sheet: the text, the phone's share menu where the browser has one, and Copy. */
 export function openShare(text: string): void {
   const { body: m, close } = openSheet("Share your result", { closeButton: false });
-  h("div", { class: "share", text }, m);
+  const box = h("div", { class: "share" }, m);
+  const lines = h("span", { text, style: "display:inline-block" }, box);
+  // Each line stays whole, as it reads when pasted: shrink the text until the longest line fits.
+  const room = () => box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight);
+  for (let size = 15; lines.offsetWidth > room() && size > 11; size -= 0.5) box.style.fontSize = `${size - 0.5}px`;
   const row = h("div", { class: "modal-actions" }, m);
   h("button", { text: "Close", onclick: close }, row);
   const copy = h("button", { text: "Copy", onclick: () => { void copyText(text).then(() => { copy.textContent = "Copied"; }); } }, row);
