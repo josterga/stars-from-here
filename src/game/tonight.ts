@@ -23,7 +23,7 @@ export interface TonightCard {
   /** The 4 name chips, sorted by name. */
   choices: Choice[];
   geo: CardGeometry;
-  facts: { stars: string; story: string; spot: string };
+  facts: { stars: string; starCount: number; story: string; spot: string };
   /** Allowed miss on the location tier, degrees. */
   pass: number;
 }
@@ -66,7 +66,7 @@ export function buildTonight(lat: number, lon: number, night: ScheduledNight, ba
       type: c.type,
       choices: p.choices.map(choice).sort((a, b) => a.name.localeCompare(b.name)),
       geo: geo.cards[i]!,
-      facts: { stars: `${c.stars.length} stars make up its figure.`, story: f.story[0]!, spot: f.spot[0]! },
+      facts: { stars: `${c.stars.length} stars make up its figure.`, starCount: c.stars.length, story: f.story[0]!, spot: f.spot[0]! },
       pass: passDistance(p.id),
     };
   });

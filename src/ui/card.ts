@@ -54,11 +54,17 @@ export function drawCard(parent: Element, c: TonightCard): Card {
   s("title", { text: "A constellation to identify" }, front.querySelector("svg")!);
 
   const back = h("div", { class: "face back", "aria-hidden": "true" }, inner);
+  // Art on the left, the name and star count beside it, the story and how to spot it underneath.
   figureSvg(back, c.geo, { line: "var(--accent)", width: 0.6, art: true, ownOnly: true });
-  h("h3", { text: c.name }, back);
-  h("div", { class: "figure", text: `The ${c.figure.toLowerCase()} · ${c.type}` }, back);
+  const head = h("div", { class: "head" }, back);
+  h("h3", { text: c.name, class: c.name.length > 10 ? "long" : null }, head);
+  h("div", { class: "figure", text: `The ${c.figure.toLowerCase()}` }, head);
+  h("div", { class: "kind", text: c.type }, head);
+  const count = h("div", { class: "count", "aria-label": c.facts.stars }, head);
+  h("b", { text: String(c.facts.starCount) }, count);
+  h("span", { text: "stars in its figure" }, count);
   const ul = h("ul", {}, back);
-  for (const [k, v] of [["Stars", c.facts.stars], ["Story", c.facts.story], ["Spot it", c.facts.spot]] as const) {
+  for (const [k, v] of [["Story", c.facts.story], ["Spot it", c.facts.spot]] as const) {
     const li = h("li", {}, ul);
     h("b", { text: k }, li);
     li.append(` ${v}`);

@@ -179,13 +179,21 @@ svg.sky { width: 100%; aspect-ratio: 1; display: block; margin: 4px 0 6px; borde
 .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--panel); border: 1px solid #1d263d; border-radius: 12px; padding: 6px; }
 /* The card takes the front's height; the back sits on top of it and the card grows to fit it on the flip. */
 .face.back { transform: rotateY(180deg); position: absolute; top: 0; left: 0; right: 0; }
-.back svg.card { width: 46%; }
-.back h3 { margin: 4px 0 0; font-size: 17px; }
-.back .figure { color: var(--accent); font-size: 14px; margin-bottom: 2px; }
-.back ul { margin: 2px 0 0; padding-left: 0; list-style: none; font-size: 13px; }
+/* Art on the left, name and star count on the right, the facts full width below. */
+.face.back { display: grid; grid-template-columns: 58% 1fr; grid-template-areas: "art head" "facts facts" "credit credit"; column-gap: 10px; align-items: center; }
+.back svg.card { grid-area: art; width: 100%; margin: 0; }
+.back .head { grid-area: head; min-width: 0; }
+.back h3 { margin: 0; font-size: 22px; line-height: 1.1; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+.back h3.long { font-size: 18px; }
+.back .figure { color: var(--accent); font-size: 15px; margin-top: 2px; }
+.back .kind { color: var(--dim); font-size: 13px; }
+.back .count { margin-top: 10px; line-height: 1.1; }
+.back .count b { display: block; font-size: 30px; font-weight: 700; color: var(--text); }
+.back .count span { color: var(--dim); font-size: 12px; }
+.back ul { grid-area: facts; margin: 6px 0 0; padding-left: 0; list-style: none; font-size: 13px; }
 .back li { margin-top: 2px; }
 .back li b { color: var(--accent); font-weight: 600; margin-right: 4px; }
-.back .credit { display: block; margin-top: 4px; color: var(--dim); font-size: 11px; text-decoration: none; }
+.back .credit { grid-area: credit; display: block; margin-top: 4px; color: var(--dim); font-size: 11px; text-decoration: none; }
 .back .credit:hover { text-decoration: underline; }
 
 /* Stars glow, and the brighter ones glimmer. */
